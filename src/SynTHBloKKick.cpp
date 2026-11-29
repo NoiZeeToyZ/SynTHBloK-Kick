@@ -192,12 +192,10 @@ struct SynTHBloKKickWidget : ModuleWidget {
         setPanel(APP->window->loadSvg(asset::plugin(pluginInstance, "res/SynTHBloKKick.svg")));
         using namespace rack::componentlibrary;
 
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(KKL::PANEL_W - 3.5f, 3.5f))));
-        // bottom screws (Nov 2026: every module has four, like the hardware)
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(KKL::PANEL_W - 3.5f, 125.f))));
-        addChild(createLightCentered<MicroLight<RedLight>>(mm2px(Vec(KKL::PANEL_W - 9.f, 4.6f)), module, SynTHBloKKick::TRIG_LIGHT));
+        // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
+        addChild(createLightCentered<MicroLight<RedLight>>(mm2px(Vec(KKL::PANEL_W - 13.2f, 4.6f))   /* polish Nov 29 2026: clear of the VCV top-right screw */, module, SynTHBloKKick::TRIG_LIGHT));
 
         for (int r = 0; r < 4; r++)
             for (int c = 0; c < 3; c++)
