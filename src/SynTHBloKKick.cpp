@@ -22,6 +22,8 @@ struct SynTHBloKKick : Module {
 
     dsp::SchmittTrigger trig;
     std::atomic<bool> manual{false};
+    // LIGHT PANEL: since Dec 7 2026 KICK uses the shared light face (WithLight / addLightSwap in plugin.hpp) like every
+    // other module, same "lightPanel" key, so saved patches keep their choice
 
     float phase = 0.25f, rPhase = 0.25f;
     float pEnv = 0.f, ampE = 0.f, atk = 1.f, clickE = 0.f, clickLp = 0.f;
@@ -196,6 +198,7 @@ struct SynTHBloKKickWidget : ModuleWidget {
         addStdScrews(this);
         addNztFooter(this);
         addOutPlate(this, 3.0f, 109.0f, 42.7f, 122.4f);   // output plate: everything under OUTPUTS (KICK / RUMBLE / ENV), like SNARE / HAT (Nov 28 2026)
+        addLightSwap(this, "res/SynTHBloKKick.svg");   // LIGHT PANEL (shared since Dec 7 2026): the menu's light face
         addChild(createLightCentered<MicroLight<RedLight>>(mm2px(Vec(KKL::PANEL_W - 13.2f, 4.6f))   /* polish Nov 29 2026: clear of the VCV top-right screw */, module, SynTHBloKKick::TRIG_LIGHT));
 
         for (int r = 0; r < 4; r++)
@@ -203,7 +206,7 @@ struct SynTHBloKKickWidget : ModuleWidget {
                 addChild(createLightCentered<MicroLight<RedGreenBlueLight>>(mm2px(Vec(KKL::KX[c], KKL::KY[r] - 4.8f)), module, SynTHBloKKick::KNOB_LIGHT + (r * 3 + c) * 3));
         for (int r = 0; r < 4; r++)
             for (int c = 0; c < 3; c++)
-                addParam(createParamCentered<Trimpot>(mm2px(Vec(KKL::KX[c], KKL::KY[r])), module, r * 3 + c));
+                addParam(createParamCentered<NztGK_T>(mm2px(Vec(KKL::KX[c], KKL::KY[r])), module, r * 3 + c));
 
         for (int j = 0; j < 6; j++)
             addChild(createLightCentered<MicroLight<RedGreenBlueLight>>(mm2px(Vec(KKL::KX[j % 3], (j < 3 ? KKL::IN_Y : KKL::OUT_Y) + 5.2f)), module, SynTHBloKKick::JACK_LIGHT + j * 3));
@@ -220,7 +223,8 @@ struct SynTHBloKKickWidget : ModuleWidget {
         if (!m) return;
         menu->addChild(new MenuSeparator);
         menu->addChild(createMenuItem("Trigger kick (audition)", "", [=]() { m->manual = true; }));
+        addLightMenu(menu, module);   // LIGHT PANEL (shared, Dec 7 2026)
     }
 };
 
-Model* modelSynTHBloKKick = createModel<SynTHBloKKick, SynTHBloKKickWidget>("Kick");
+Model* modelSynTHBloKKick = createModel<WithLight<SynTHBloKKick>, SynTHBloKKickWidget>("Kick");
